@@ -1,0 +1,145 @@
+/* ==========================================================
+   Composant : en-tête + navigation + logo
+   Rappel : le nesting CSS natif n'accepte pas "&__element"
+   (syntaxe Sass). On imbrique donc la classe BEM complète.
+   ========================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    padding-block: var(--space-sm);
+  }
+
+  .menu-toggle {
+    padding-inline: 0.9em;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-inline-start: auto;
+  }
+}
+
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-heading);
+  font-size: var(--size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+
+  .logo__icon {
+    width: 1.6em;
+    height: 1.6em;
+    color: var(--color-primary);
+    transition: transform var(--transition-base);
+  }
+
+  &:hover .logo__icon {
+    transform: rotate(-8deg) scale(1.1);
+  }
+}
+
+/* Navigation : en colonne sur mobile, en ligne sur grand écran */
+.nav {
+  flex-basis: 100%;
+
+  .nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav__link {
+    display: block;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-control);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+
+    &:hover {
+      background: var(--color-surface-alt);
+      color: var(--color-text);
+    }
+
+    &[aria-current="page"] {
+      color: var(--color-primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+/* Sur mobile, quand JavaScript fonctionne, le menu est replié
+   tant qu'il n'a pas la classe nav--open.
+   Sans JavaScript, il reste simplement visible. */
+@media (width < 48em) {
+  .js .nav:not(.nav--open) {
+    display: none;
+  }
+}
+
+@media (min-width: 48em) {
+  .nav {
+    flex-basis: auto;
+    order: 1;
+    margin-inline-start: auto;
+
+    .nav__list {
+      flex-direction: row;
+    }
+  }
+
+  .site-header .site-header__actions {
+    order: 2;
+    margin-inline-start: 0;
+  }
+
+  /* .site-header devant : plus spécifique que .button (display: inline-flex) */
+  .site-header .menu-toggle {
+    display: none;
+  }
+}
+
+/* Bouton thème : on affiche la lune ou le soleil selon l'état */
+.theme-toggle {
+  .icon--sun {
+    display: none;
+  }
+
+  &[aria-pressed="true"] {
+    .icon--sun {
+      display: block;
+    }
+
+    .icon--moon {
+      display: none;
+    }
+  }
+
+  .icon {
+    transition: transform var(--transition-base);
+  }
+
+  &:hover .icon {
+    transform: rotate(20deg);
+  }
+}
