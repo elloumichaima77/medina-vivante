@@ -1,0 +1,49 @@
+/* Composant : pied de page – 1, 2 puis 3 colonnes */
+
+.site-footer {
+  padding-block: var(--space-xl) var(--space-md);
+  background: var(--color-surface);
+  border-block-start: 1px solid var(--color-border);
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-lg);
+
+    @media (min-width: 48em) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 64em) {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+
+  .site-footer__title {
+    margin-block-end: var(--space-xs);
+    font-family: var(--font-body);
+    font-size: var(--size-md);
+    font-weight: 600;
+  }
+
+  .site-footer__list {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__text,
+  address {
+    font-style: normal;
+    color: var(--color-text-muted);
+  }
+
+  .site-footer__copy {
+    max-width: none;
+    margin-block-start: var(--space-lg);
+    padding-block-start: var(--space-md);
+    border-block-start: 1px solid var(--color-border);
+    font-size: var(--size-sm);
+    color: var(--color-text-muted);
+  }
+}
