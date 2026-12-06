@@ -8,12 +8,12 @@
 document.documentElement.classList.add("js");
 
 // ---------- Navigation, thème et formulaire (Kmar) ----------
-// import { initTheme } from "./modules/theme.js";
-// import { initMenu } from "./modules/menu.js";
+ import { initTheme } from "./modules/theme.js";
+ import { initMenu } from "./modules/menu.js";
 // import { initForm } from "./modules/form.js";
 
-// initTheme();
-// initMenu();
+ initTheme();
+ initMenu();
 // initForm();
 
 // ---------- Filtre des artisans (Baya) ----------
