@@ -21,7 +21,7 @@
 /* ---------- Composants : en-tête, pied de page, formulaire (Kmar) ---------- */
  @import url("components/header.css") layer(components);  
  @import url("components/footer.css") layer(components);    
-/* @import url("components/form.css") layer(components); */   /* ← à décommenter par Kmar */
+ @import url("components/form.css") layer(components); 
 
 /* ---------- Composants : cartes et filtres (Baya) ---------- */
 /* @import url("components/card.css") layer(components); */   /* ← à décommenter par Baya */
