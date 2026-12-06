@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Médina Vivante – Les artisans de la médina de Tunis</title>
+  <meta name="description" content="Découvrez les artisans de la médina de Tunis, leurs savoir-faire et réservez un atelier d'initiation.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- 2 polices maximum : Fraunces (titres) et Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Applique le thème mémorisé avant l'affichage (évite un flash) -->
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg>
+        <span>Médina Vivante</span>
+      </a>
+
+      <div class="site-header__actions">
+        <!-- Boutons cachés par défaut : JavaScript les affiche -->
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+          <span class="visually-hidden">Mode sombre</span>
+        </button>
+        <button class="button button--outline menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" hidden>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          Menu
+        </button>
+      </div>
+
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html" aria-current="page">Accueil</a></li>
+          <li><a class="nav__link" href="artisans.html">Artisans</a></li>
+          <li><a class="nav__link" href="parcours.html">Parcours</a></li>
+          <li><a class="nav__link" href="contact.html">Réserver un atelier</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="hero-titre">
+      <div class="container split">
+        <div class="stack">
+          <h1 class="hero__title" id="hero-titre">
+            Les mains qui font vivre <span class="hero__title-accent">la médina</span>
+          </h1>
+          <p class="hero__text">
+            Rencontrez les artisans de la médina de Tunis, découvrez leurs savoir-faire
+            et réservez un atelier pour apprendre à leurs côtés.
+          </p>
+          <div class="hero__actions">
+            <a class="button" href="artisans.html">
+              Découvrir les artisans <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow"></use></svg>
+            </a>
+            <a class="button button--outline" href="parcours.html">Voir le parcours</a>
+          </div>
+        </div>
+        <picture class="hero__media">
+          <source type="image/webp" srcset="assets/images/hero-800.webp 800w, assets/images/hero-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw">
+          <img src="assets/images/hero-1600.jpg" width="1600" height="1200" alt="Ruelle de la médina avec une porte bleue cloutée" fetchpriority="high">
+        </picture>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="atouts-titre">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="atouts-titre">Un patrimoine à partager</h2>
+          <p class="text-muted">Trois façons de découvrir l'artisanat de la médina.</p>
+        </div>
+        <ul class="feature-list">
+          <li class="feature">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#hand"></use></svg></span>
+            <h3>Des savoir-faire uniques</h3>
+            <p>Chéchia, dinanderie, céramique, tissage : des métiers transmis de génération en génération.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg></span>
+            <h3>Un parcours guidé</h3>
+            <p>Un itinéraire à pied de trois heures pour visiter les souks et rencontrer les artisans.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg></span>
+            <h3>Des ateliers d'initiation</h3>
+            <p>De une à deux heures pour mettre la main à la pâte, seul, en famille ou entre amis.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="une-titre">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="une-titre">Artisans à la une</h2>
+        </div>
+        <ul class="card-grid card-grid--featured">
+          <li class="card-grid__item" data-category="textile">
+            <article class="card">
+              <picture class="card__media">
+                <source type="image/webp" srcset="assets/images/hedi-ben-salah-400.webp 400w, assets/images/hedi-ben-salah-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+                <img src="assets/images/hedi-ben-salah-800.jpg" width="800" height="600" alt="Chéchias rouges empilées sur l'étal d'un atelier" loading="lazy" decoding="async">
+              </picture>
+              <div class="card__body">
+                <span class="badge">Textile</span>
+                <h3 class="card__title">
+                  <a class="card__link" href="artisan.html?id=hedi-ben-salah">Hédi Ben Salah</a>
+                </h3>
+                <p class="card__text">Hédi tricote, feutre et teint à la main la chéchia rouge, le bonnet traditionnel tunisien.</p>
+                <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Souk Ech-Chaouachia</p>
+              </div>
+            </article>
+          </li>
+          <li class="card-grid__item" data-category="ceramique">
+            <article class="card">
+              <picture class="card__media">
+                <source type="image/webp" srcset="assets/images/amel-trabelsi-400.webp 400w, assets/images/amel-trabelsi-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+                <img src="assets/images/amel-trabelsi-800.jpg" width="800" height="600" alt="Assiettes en céramique peintes de motifs floraux bleus et jaunes" loading="lazy" decoding="async">
+              </picture>
+              <div class="card__body">
+                <span class="badge">Céramique</span>
+                <h3 class="card__title">
+                  <a class="card__link" href="artisan.html?id=amel-trabelsi">Amel Trabelsi</a>
+                </h3>
+                <p class="card__text">Amel façonne et peint des carreaux et des assiettes aux motifs floraux bleus, verts et jaunes, inspirés des palais de la médina.</p>
+                <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Rue des Potiers</p>
+              </div>
+            </article>
+          </li>
+          <li class="card-grid__item" data-category="metal">
+            <article class="card">
+              <picture class="card__media">
+                <source type="image/webp" srcset="assets/images/mourad-jaziri-400.webp 400w, assets/images/mourad-jaziri-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+                <img src="assets/images/mourad-jaziri-800.jpg" width="800" height="600" alt="Plateaux en cuivre ciselés accrochés au mur d'une boutique" loading="lazy" decoding="async">
+              </picture>
+              <div class="card__body">
+                <span class="badge">Métal</span>
+                <h3 class="card__title">
+                  <a class="card__link" href="artisan.html?id=mourad-jaziri">Mourad Jaziri</a>
+                </h3>
+                <p class="card__text">Au rythme du marteau, Mourad cisèle plateaux, lanternes et théières en cuivre et en laiton.</p>
+                <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Souk En-Nhas</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <p class="u-mt-lg">
+          <a class="button button--outline" href="artisans.html">
+            Voir les 8 artisans <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow"></use></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="cta-titre">
+      <div class="container">
+        <div class="cta">
+          <div class="stack">
+            <h2 id="cta-titre">Envie d'essayer ?</h2>
+            <p>Réservez un atelier et repartez avec votre propre création.</p>
+          </div>
+          <a class="button" href="contact.html">Réserver un atelier</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <p class="logo"><svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg><span>Médina Vivante</span></p>
+          <p class="site-footer__text">Projet étudiant d'intégration web. Les artisans présentés sont fictifs.</p>
+        </div>
+
+        <nav aria-label="Liens du pied de page">
+          <h2 class="site-footer__title">Plan du site</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="artisans.html">Artisans</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="contact.html">Réserver un atelier</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="site-footer__title">Contact</h2>
+          <address>
+            Médina de Tunis<br>
+            <a href="mailto:contact@medina-vivante.example">contact@medina-vivante.example</a>
+          </address>
+        </div>
+      </div>
+
+      <p class="site-footer__copy">© 2026 Médina Vivante – Tous droits réservés.</p>
+    </div>
+  </footer>
+</body>
+</html>
