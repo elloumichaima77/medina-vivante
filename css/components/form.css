@@ -1,0 +1,145 @@
+/* ==========================================================
+   Composant : formulaire et champs
+   ========================================================== */
+
+.form {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+
+  .form__group {
+    display: grid;
+    gap: var(--space-md);
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .form__legend {
+    margin-block-end: var(--space-sm);
+    font-family: var(--font-heading);
+    font-size: var(--size-xl);
+    font-weight: 600;
+  }
+
+  /* Deux champs côte à côte à partir de 40em */
+  .form__row {
+    display: grid;
+    gap: var(--space-md);
+
+    @media (min-width: 40em) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form__note {
+    font-size: var(--size-sm);
+    color: var(--color-text-muted);
+  }
+}
+
+/* Un champ = libellé + saisie + message d'erreur */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+
+  .field__label {
+    font-weight: 600;
+  }
+
+  .field__hint {
+    font-weight: 400;
+    font-size: var(--size-sm);
+    color: var(--color-text-muted);
+  }
+
+  .field__input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6em 0.8em;
+    border: 2px solid var(--color-border-strong); /* contraste ≥ 3:1 */
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &:hover {
+      border-color: var(--color-primary);
+    }
+
+    &:focus-visible {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px var(--color-surface-alt);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+  }
+
+  textarea.field__input {
+    min-height: 8rem;
+    resize: vertical;
+  }
+
+  .field__error {
+    color: var(--color-error);
+    font-size: var(--size-sm);
+    font-weight: 600;
+
+    &:empty {
+      display: none;
+    }
+
+    /* Icône texte en plus de la couleur (WCAG 1.4.1) */
+    &::before {
+      content: "⚠ ";
+    }
+  }
+
+  /* Variante : case à cocher */
+  &.field--checkbox {
+    .field__check {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    input {
+      width: 1.35rem;
+      height: 1.35rem;
+      margin-block-start: 0.15rem;
+      flex-shrink: 0;
+      accent-color: var(--color-primary);
+    }
+
+    .field__label {
+      font-weight: 400;
+    }
+  }
+}
+
+/* Message de statut global (succès / erreurs) */
+.form-status {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  border-inline-start: 4px solid currentColor;
+  background: var(--color-surface-alt);
+  font-weight: 600;
+
+  &:empty {
+    display: none;
+  }
+
+  &.form-status--success {
+    color: var(--color-success);
+  }
+
+  &.form-status--error {
+    color: var(--color-error);
+  }
+}
