@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réserver un atelier | Médina Vivante</title>
+  <meta name="description" content="Formulaire de réservation d'un atelier d'initiation avec un artisan de la médina de Tunis.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- 2 polices maximum : Fraunces (titres) et Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Applique le thème mémorisé avant l'affichage (évite un flash) -->
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg>
+        <span>Médina Vivante</span>
+      </a>
+
+      <div class="site-header__actions">
+        <!-- Boutons cachés par défaut : JavaScript les affiche -->
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+          <span class="visually-hidden">Mode sombre</span>
+        </button>
+        <button class="button button--outline menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" hidden>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          Menu
+        </button>
+      </div>
+
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Accueil</a></li>
+          <li><a class="nav__link" href="artisans.html">Artisans</a></li>
+          <li><a class="nav__link" href="parcours.html">Parcours</a></li>
+          <li><a class="nav__link" href="contact.html" aria-current="page">Réserver un atelier</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol class="breadcrumb__list">
+      <li class="breadcrumb__item"><a href="index.html">Accueil</a></li>
+      <li class="breadcrumb__item" aria-current="page">Réserver un atelier</li>
+    </ol>
+  </nav>
+        <h1>Réserver un atelier</h1>
+        <p class="text-muted">
+          Choisissez un artisan et une date : nous vous confirmons votre place par e-mail.
+        </p>
+      </div>
+
+      <div class="contact-layout">
+        <form class="form" action="#" method="post" data-form>
+          <p class="form__note">Les champs marqués « obligatoire » doivent être remplis.</p>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Vos coordonnées</legend>
+
+            <div class="field">
+              <label class="field__label" for="nom">Nom complet <span class="field__hint">(obligatoire)</span></label>
+              <input class="field__input" type="text" id="nom" name="nom" autocomplete="name" required aria-describedby="nom-error">
+              <p class="field__error" id="nom-error"></p>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="email">E-mail <span class="field__hint">(obligatoire)</span></label>
+                <input class="field__input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                <p class="field__error" id="email-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="telephone">Téléphone <span class="field__hint">(facultatif)</span></label>
+                <input class="field__input" type="tel" id="telephone" name="telephone" autocomplete="tel">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Votre atelier</legend>
+
+            <div class="field">
+              <label class="field__label" for="artisan">Artisan <span class="field__hint">(obligatoire)</span></label>
+              <select class="field__input" id="artisan" name="artisan" required aria-describedby="artisan-error">
+                <option value="">Choisissez un artisan</option>
+                <option value="hedi-ben-salah">Hédi Ben Salah – Textile</option>
+                <option value="amel-trabelsi">Amel Trabelsi – Céramique</option>
+                <option value="mourad-jaziri">Mourad Jaziri – Métal</option>
+                <option value="salma-ayari">Salma Ayari – Textile</option>
+                <option value="karim-mejri">Karim Mejri – Cuir</option>
+                <option value="nadia-gharbi">Nadia Gharbi – Senteurs</option>
+                <option value="youssef-hammami">Youssef Hammami – Métal</option>
+                <option value="leila-mansour">Leila Mansour – Calligraphie</option>
+              </select>
+              <p class="field__error" id="artisan-error"></p>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="date">Date souhaitée <span class="field__hint">(obligatoire)</span></label>
+                <input class="field__input" type="date" id="date" name="date" required aria-describedby="date-error">
+                <p class="field__error" id="date-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="participants">Participants (1 à 8) <span class="field__hint">(obligatoire)</span></label>
+                <input class="field__input" type="number" id="participants" name="participants" min="1" max="8" value="1" required aria-describedby="participants-error">
+                <p class="field__error" id="participants-error"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="message">Message <span class="field__hint">(facultatif)</span></label>
+              <textarea class="field__input" id="message" name="message" rows="5" aria-describedby="message-hint"></textarea>
+              <p class="field__hint" id="message-hint">Une question, un besoin particulier (accessibilité, langue…) ?</p>
+            </div>
+          </fieldset>
+
+          <div class="field field--checkbox">
+            <div class="field__check">
+              <input type="checkbox" id="consentement" name="consentement" required aria-describedby="consentement-error">
+              <label class="field__label" for="consentement">
+                J'accepte que mes données soient utilisées pour traiter ma demande. (obligatoire)
+              </label>
+            </div>
+            <p class="field__error" id="consentement-error"></p>
+          </div>
+
+          <p class="form-status" role="status" data-form-status></p>
+
+          <div>
+            <button class="button" type="submit">Envoyer ma demande <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow"></use></svg></button>
+          </div>
+        </form>
+
+        <aside class="info-box" aria-labelledby="aide-titre">
+          <h2 class="info-box__title" id="aide-titre">Bon à savoir</h2>
+          <dl class="info-box__list">
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg> Durée</dt>
+              <dd>De 1 h à 2 h selon l'atelier</dd>
+            </div>
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#hand"></use></svg> Tarifs</dt>
+              <dd>De 30 à 55 DT par personne, matériel compris</dd>
+            </div>
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mail"></use></svg> Une question ?</dt>
+              <dd><a href="mailto:contact@medina-vivante.example">contact@medina-vivante.example</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <p class="logo"><svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg><span>Médina Vivante</span></p>
+          <p class="site-footer__text">Projet étudiant d'intégration web. Les artisans présentés sont fictifs.</p>
+        </div>
+
+        <nav aria-label="Liens du pied de page">
+          <h2 class="site-footer__title">Plan du site</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="artisans.html">Artisans</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="contact.html">Réserver un atelier</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="site-footer__title">Contact</h2>
+          <address>
+            Médina de Tunis<br>
+            <a href="mailto:contact@medina-vivante.example">contact@medina-vivante.example</a>
+          </address>
+        </div>
+      </div>
+
+      <p class="site-footer__copy">© 2026 Médina Vivante – Tous droits réservés.</p>
+    </div>
+  </footer>
+</body>
+</html>
