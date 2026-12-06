@@ -1,0 +1,37 @@
+/* ==========================================================
+   Médina Vivante – point d'entrée CSS
+   1. On déclare l'ordre des couches (la dernière gagne).
+   2. On importe chaque fichier dans sa couche.
+   ========================================================== */
+
+@layer reset, tokens, base, layout, components, utilities;
+
+/* ---------- Base (Chaima) ---------- */
+@import url("base/reset.css") layer(reset);
+@import url("base/tokens.css") layer(tokens);
+@import url("base/base.css") layer(base);
+@import url("layout/layout.css") layer(layout);
+
+/* ---------- Composants : accueil (Chaima) ---------- */
+@import url("components/button.css") layer(components);
+@import url("components/badge.css") layer(components);
+@import url("components/hero.css") layer(components);
+@import url("components/feature.css") layer(components);
+
+/* ---------- Composants : en-tête, pied de page, formulaire (Kmar) ---------- */
+/* @import url("components/header.css") layer(components); */   /* ← à décommenter par Kmar */
+/* @import url("components/footer.css") layer(components); */   /* ← à décommenter par Kmar */
+/* @import url("components/form.css") layer(components); */   /* ← à décommenter par Kmar */
+
+/* ---------- Composants : cartes et filtres (Baya) ---------- */
+/* @import url("components/card.css") layer(components); */   /* ← à décommenter par Baya */
+/* @import url("components/filter.css") layer(components); */   /* ← à décommenter par Baya */
+/* @import url("components/breadcrumb.css") layer(components); */   /* ← à décommenter par Baya */
+
+/* ---------- Composants : détail et parcours (Eya) ---------- */
+/* @import url("components/artisan.css") layer(components); */   /* ← à décommenter par Eya */
+/* @import url("components/timeline.css") layer(components); */   /* ← à décommenter par Eya */
+/* @import url("components/accordion.css") layer(components); */   /* ← à décommenter par Eya */
+
+/* ---------- Utilitaires (Chaima) ---------- */
+@import url("utilities.css") layer(utilities);

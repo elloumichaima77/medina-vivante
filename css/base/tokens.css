@@ -1,0 +1,99 @@
+/* ==========================================================
+   DESIGN TOKENS – deux niveaux
+   Niveau 1 : tokens primitifs (les valeurs brutes de la charte)
+   Niveau 2 : tokens sémantiques (le rôle d'une valeur)
+   Les composants n'utilisent QUE les tokens de niveau 2.
+   ========================================================== */
+
+/* ---------- Niveau 1 : primitifs ---------- */
+:root {
+  /* Couleurs : sable, terre cuite, indigo (portes de la médina) */
+  --sand-50: #fbf7f0;
+  --sand-100: #f3ead9;
+  --sand-200: #e6d5b8;
+  --terracotta-300: #e08a6d;
+  --terracotta-400: #eba088;
+  --terracotta-600: #963a20;
+  --terracotta-700: #7a2e18;
+  --indigo-700: #3a4573;
+  --indigo-800: #262f52;
+  --indigo-900: #1c2340;
+  --ink-600: #5a4f43;
+  --ink-900: #1f1a14;
+  --white: #ffffff;
+  --red-600: #b3261e;
+  --red-300: #ff9c94;
+  --green-700: #2e6b2f;
+  --green-300: #8fd18f;
+
+  /* Polices (2 maximum) */
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Échelle typographique fluide : clamp(min, préféré, max) */
+  --size-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+  --size-md: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --size-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --size-xl: clamp(1.45rem, 1.25rem + 1vw, 1.9rem);
+  --size-2xl: clamp(1.75rem, 1.4rem + 1.75vw, 2.6rem);
+  --size-3xl: clamp(2.1rem, 1.5rem + 3vw, 3.5rem);
+
+  /* Espacements fluides */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: clamp(0.75rem, 0.7rem + 0.25vw, 1rem);
+  --space-md: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
+  --space-lg: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+  --space-xl: clamp(2.5rem, 2rem + 2.5vw, 4.5rem);
+
+  /* Formes et mouvements */
+  --radius-100: 0.375rem;
+  --radius-200: 0.75rem;
+  --radius-round: 999px;
+  --duration-100: 150ms;
+  --duration-200: 250ms;
+}
+
+/* ---------- Niveau 2 : sémantiques ----------
+   light-dark(valeur claire, valeur sombre) choisit la valeur
+   selon color-scheme : le site suit le réglage du système,
+   même sans JavaScript. */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: light-dark(var(--sand-50), var(--indigo-900));
+  --color-surface: light-dark(var(--white), var(--indigo-800));
+  --color-surface-alt: light-dark(var(--sand-100), var(--indigo-700));
+  --color-text: light-dark(var(--ink-900), var(--sand-50));
+  --color-text-muted: light-dark(var(--ink-600), var(--sand-200));
+  --color-primary: light-dark(var(--terracotta-600), var(--terracotta-300));
+  --color-primary-hover: light-dark(var(--terracotta-700), var(--terracotta-400));
+  --color-on-primary: light-dark(var(--white), var(--indigo-900));
+  --color-border: light-dark(var(--sand-200), var(--indigo-700));
+  --color-border-strong: light-dark(var(--ink-600), var(--sand-200));
+  --color-focus: light-dark(var(--indigo-700), var(--sand-100));
+  --color-error: light-dark(var(--red-600), var(--red-300));
+  --color-success: light-dark(var(--green-700), var(--green-300));
+
+  --font-heading: var(--font-serif);
+  --font-body: var(--font-sans);
+
+  --radius-card: var(--radius-200);
+  --radius-control: var(--radius-100);
+  --radius-pill: var(--radius-round);
+
+  --shadow-card: 0 2px 6px rgb(0 0 0 / 0.08);
+  --shadow-card-hover: 0 12px 24px rgb(0 0 0 / 0.15);
+
+  --transition-fast: var(--duration-100) ease-out;
+  --transition-base: var(--duration-200) ease-out;
+}
+
+/* Choix manuel de l'utilisateur (bouton clair/sombre) */
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
