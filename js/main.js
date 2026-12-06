@@ -10,11 +10,11 @@ document.documentElement.classList.add("js");
 // ---------- Navigation, thème et formulaire (Kmar) ----------
  import { initTheme } from "./modules/theme.js";
  import { initMenu } from "./modules/menu.js";
-// import { initForm } from "./modules/form.js";
+ import { initForm } from "./modules/form.js";
 
  initTheme();
  initMenu();
-// initForm();
+initForm();
 
 // ---------- Filtre des artisans (Baya) ----------
 // import { initFilter } from "./modules/filter.js";
