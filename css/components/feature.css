@@ -1,0 +1,24 @@
+/* Composant : liste d'atouts (icône + titre + texte) */
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-lg);
+  padding: 0;
+  list-style: none;
+
+  .feature {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .feature__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-primary);
+  }
+}
