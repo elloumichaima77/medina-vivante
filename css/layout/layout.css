@@ -1,0 +1,62 @@
+/* ==========================================================
+   Mise en page – mobile first
+   Points de rupture : 48em (tablette) et 64em (ordinateur)
+   ========================================================== */
+
+/* Conteneur centré, largeur fluide */
+.container {
+  width: min(100% - 2 * var(--space-md), 72rem);
+  margin-inline: auto;
+}
+
+/* Section avec espacement vertical fluide */
+.section {
+  padding-block: var(--space-xl);
+
+  &.section--alt {
+    background: var(--color-surface-alt);
+  }
+}
+
+.section__header {
+  display: grid;
+  gap: var(--space-xs);
+  margin-block-end: var(--space-lg);
+}
+
+/* En-tête de page interne (titre + introduction) */
+.page-header {
+  padding-block: var(--space-lg) var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* Empilement vertical régulier (Flexbox) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Deux colonnes à partir de la tablette (Grid) */
+.split {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+
+  @media (min-width: 48em) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mise en page de la page contact : formulaire + encadré */
+.contact-layout {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block-end: var(--space-xl);
+
+  @media (min-width: 64em) {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
