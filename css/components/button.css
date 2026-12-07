@@ -61,4 +61,11 @@
       background: var(--color-surface-alt);
     }
   }
+  
+  /* Variante : petit bouton */
+  &.button--small {
+    min-height: 2.25rem;
+    padding: 0.35em 1em;
+    font-size: var(--size-sm);
+  }
 }
