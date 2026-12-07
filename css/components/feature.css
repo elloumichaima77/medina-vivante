@@ -10,6 +10,7 @@
   .feature {
     display: grid;
     gap: var(--space-xs);
+    align-content: start;
   }
 
   .feature__icon {
