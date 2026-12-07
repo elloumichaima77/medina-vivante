@@ -1,0 +1,11 @@
+/* Composant : badge (catégorie d'artisanat) */
+
+.badge {
+  display: inline-block;
+  padding: 0.15em 0.75em;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
