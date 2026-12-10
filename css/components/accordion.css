@@ -1,0 +1,45 @@
+/* Composant : accordéon (FAQ) basé sur <details> – fonctionne sans JS */
+
+.accordion {
+  display: grid;
+  gap: var(--space-xs);
+
+  .accordion__item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+  }
+
+  .accordion__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Signe + qui tourne en × à l'ouverture */
+    &::after {
+      content: "+";
+      font-size: 1.5em;
+      line-height: 1;
+      color: var(--color-primary);
+      transition: transform var(--transition-base);
+    }
+  }
+
+  .accordion__item[open] .accordion__summary::after {
+    transform: rotate(45deg);
+  }
+
+  .accordion__content {
+    padding: 0 var(--space-md) var(--space-md);
+    color: var(--color-text-muted);
+  }
+}
