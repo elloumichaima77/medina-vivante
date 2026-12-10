@@ -22,6 +22,6 @@ initForm();
 // initFilter();
 
 // ---------- Page de détail (Eya) ----------
-// import { initArtisanDetail } from "./modules/artisan-detail.js";
+import { initArtisanDetail } from "./modules/artisan-detail.js";
 
-// initArtisanDetail();
+initArtisanDetail();

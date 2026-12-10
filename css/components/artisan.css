@@ -1,0 +1,89 @@
+/* ==========================================================
+   Composant : fiche détaillée d'un artisan
+   3 mises en page : mobile (1 colonne), tablette (2), desktop (3)
+   ========================================================== */
+
+.artisan {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: var(--space-md) var(--space-xl);
+
+  @media (min-width: 48em) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (min-width: 64em) {
+    grid-template-columns: 4fr 5fr 3fr;
+    align-items: start;
+  }
+
+  .artisan__media img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+
+  .artisan__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .artisan__job {
+    font-size: var(--size-lg);
+    color: var(--color-text-muted);
+  }
+
+  .artisan__subtitle {
+    font-size: var(--size-xl);
+    margin-block-start: var(--space-sm);
+  }
+}
+
+/* Encadré d'informations pratiques */
+.info-box {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+
+  /* Sur tablette, l'encadré occupe toute la largeur sous les 2 colonnes */
+  @media (min-width: 48em) and (max-width: 63.99em) {
+    grid-column: 1 / -1;
+  }
+
+  .info-box__title {
+    font-size: var(--size-xl);
+  }
+
+  .info-box__list {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .info-box__row {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 600;
+
+    .icon {
+      color: var(--color-primary);
+    }
+  }
+
+  /* Décalage pour aligner le texte sous le titre (après l'icône) */
+  dd {
+    margin: 0;
+    padding-inline-start: calc(1.25em + var(--space-xs));
+    color: var(--color-text-muted);
+  }
+}

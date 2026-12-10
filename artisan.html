@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hédi Ben Salah – Chaouachi – fabricant de chéchias | Médina Vivante</title>
+  <meta name="description" content="Fiche détaillée d'un artisan de la médina de Tunis : savoir-faire, histoire et atelier.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- 2 polices maximum : Fraunces (titres) et Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Applique le thème mémorisé avant l'affichage (évite un flash) -->
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg>
+        <span>Médina Vivante</span>
+      </a>
+
+      <div class="site-header__actions">
+        <!-- Boutons cachés par défaut : JavaScript les affiche -->
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+          <span class="visually-hidden">Mode sombre</span>
+        </button>
+        <button class="button button--outline menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" hidden>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          Menu
+        </button>
+      </div>
+
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Accueil</a></li>
+          <li><a class="nav__link" href="artisans.html">Artisans</a></li>
+          <li><a class="nav__link" href="parcours.html">Parcours</a></li>
+          <li><a class="nav__link" href="contact.html">Réserver un atelier</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol class="breadcrumb__list">
+      <li class="breadcrumb__item"><a href="index.html">Accueil</a></li>
+      <li class="breadcrumb__item"><a href="artisans.html">Artisans</a></li>
+      <li class="breadcrumb__item" aria-current="page" data-field="nom">Hédi Ben Salah</li>
+    </ol>
+  </nav>
+      </div>
+
+      <!-- Contenu par défaut (Hédi). Avec ?id=… dans l'URL, JS le remplace
+           par l'artisan correspondant lu dans data/artisans.json -->
+      <article class="artisan" data-artisan>
+        <picture class="artisan__media">
+          <source type="image/webp" srcset="assets/images/hedi-ben-salah-400.webp 400w, assets/images/hedi-ben-salah-800.webp 800w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 50vw, 100vw" data-field="image-source">
+          <img src="assets/images/hedi-ben-salah-800.jpg" width="800" height="600" alt="Chéchias rouges empilées sur l'étal d'un atelier" loading="lazy" decoding="async" data-field="image">
+        </picture>
+
+        <div class="artisan__content">
+          <span class="badge" data-field="categorieLabel">Textile</span>
+          <h1 data-field="nom">Hédi Ben Salah</h1>
+          <p class="artisan__job" data-field="metier">Chaouachi – fabricant de chéchias</p>
+          <p data-field="description">Hédi tricote, feutre et teint à la main la chéchia rouge, le bonnet traditionnel tunisien. Chaque pièce demande plusieurs jours de travail.</p>
+
+          <h2 class="artisan__subtitle">Son histoire</h2>
+          <p data-field="histoire">Formé par son grand-père dès l'âge de quatorze ans, il est l'un des derniers chaouachis du souk. Il transmet aujourd'hui son savoir-faire aux visiteurs curieux.</p>
+        </div>
+
+        <aside class="info-box" aria-labelledby="infos-titre">
+          <h2 class="info-box__title" id="infos-titre">Infos pratiques</h2>
+          <dl class="info-box__list">
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Adresse</dt>
+              <dd data-field="souk">Souk Ech-Chaouachia, Médina de Tunis</dd>
+            </div>
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg> Horaires</dt>
+              <dd data-field="horaires">Du lundi au samedi, 9 h – 17 h</dd>
+            </div>
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#hand"></use></svg> Atelier découverte</dt>
+              <dd data-field="atelier">1 h 30 – 35 DT par personne</dd>
+            </div>
+          </dl>
+          <a class="button" href="contact.html?artisan=hedi-ben-salah" data-field="reservation">Réserver un atelier</a>
+          <a href="artisans.html">← Retour à la liste des artisans</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <p class="logo"><svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg><span>Médina Vivante</span></p>
+          <p class="site-footer__text">Projet étudiant d'intégration web. Les artisans présentés sont fictifs.</p>
+        </div>
+
+        <nav aria-label="Liens du pied de page">
+          <h2 class="site-footer__title">Plan du site</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="artisans.html">Artisans</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="contact.html">Réserver un atelier</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="site-footer__title">Contact</h2>
+          <address>
+            Médina de Tunis<br>
+            <a href="mailto:contact@medina-vivante.example">contact@medina-vivante.example</a>
+          </address>
+        </div>
+      </div>
+
+      <p class="site-footer__copy">© 2026 Médina Vivante – Tous droits réservés.</p>
+    </div>
+  </footer>
+</body>
+</html>
