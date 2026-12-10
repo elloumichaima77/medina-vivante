@@ -107,6 +107,25 @@
           <a href="artisans.html">← Retour à la liste des artisans</a>
         </aside>
       </article>
+
+      <!-- Liens par défaut : les voisins de Hédi. JS les met à jour -->
+      <nav class="artisan-nav" aria-label="Autres artisans" data-artisan-nav>
+        <a class="artisan-nav__link" href="artisan.html?id=leila-mansour" data-nav="previous">
+          <span class="artisan-nav__label">← Artisan précédent</span>
+          <span class="artisan-nav__name">Leila Mansour</span>
+        </a>
+        <a class="artisan-nav__link artisan-nav__link--next" href="artisan.html?id=amel-trabelsi" data-nav="next">
+          <span class="artisan-nav__label">Artisan suivant →</span>
+          <span class="artisan-nav__name">Amel Trabelsi</span>
+        </a>
+      </nav>
+
+      <!-- Message caché par défaut : JS l'affiche si l'id de l'URL n'existe pas -->
+      <section class="artisan-missing" data-artisan-missing hidden>
+        <h1>Artisan introuvable</h1>
+        <p>Aucun artisan ne correspond à cette adresse. Le lien est peut-être incomplet.</p>
+        <a class="button" href="artisans.html">Voir tous les artisans</a>
+      </section>
     </div>
   </main>
 

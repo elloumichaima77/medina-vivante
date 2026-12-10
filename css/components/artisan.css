@@ -41,6 +41,54 @@
   }
 }
 
+/* Liens « précédent / suivant » : empilés sur mobile, côte à côte ensuite */
+.artisan-nav {
+  display: grid;
+  gap: var(--space-sm);
+  padding-block: var(--space-md) var(--space-xl);
+  border-block-start: 1px solid var(--color-border);
+
+  @media (min-width: 48em) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .artisan-nav__link {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    text-decoration: none;
+    transition: border-color var(--transition-fast);
+
+    &:hover {
+      border-color: var(--color-primary);
+    }
+
+    &.artisan-nav__link--next {
+      text-align: end;
+    }
+  }
+
+  .artisan-nav__label {
+    font-size: var(--size-sm);
+    color: var(--color-text-muted);
+  }
+
+  .artisan-nav__name {
+    font-weight: 600;
+  }
+}
+
+/* Message affiché quand l'artisan demandé n'existe pas */
+.artisan-missing {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding-block: var(--space-md) var(--space-xl);
+}
+
 /* Encadré d'informations pratiques */
 .info-box {
   display: grid;
