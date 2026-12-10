@@ -41,6 +41,14 @@
   }
 }
 
+/* Message affiché quand l'artisan demandé n'existe pas */
+.artisan-missing {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding-block: var(--space-md) var(--space-xl);
+}
+
 /* Encadré d'informations pratiques */
 .info-box {
   display: grid;

@@ -33,6 +33,14 @@ function render(page, artisan) {
   link.href = `contact.html?artisan=${encodeURIComponent(artisan.id)}`;
 }
 
+// L'id demandé n'existe pas : on remplace la fiche par un message clair
+function renderMissing(page) {
+  document.title = "Artisan introuvable | Médina Vivante";
+  setText("nom", "Artisan introuvable"); // met à jour le fil d'Ariane
+  page.hidden = true;
+  document.querySelector("[data-artisan-missing]").hidden = false;
+}
+
 export async function initArtisanDetail() {
   const page = document.querySelector("[data-artisan]");
   if (!page) return;
@@ -47,7 +55,12 @@ export async function initArtisanDetail() {
     const artisans = await response.json();
     const artisan = artisans.find((item) => item.id === id);
 
-    if (artisan) render(page, artisan);
+    if (!artisan) {
+      renderMissing(page);
+      return;
+    }
+
+    render(page, artisan);
   } catch (error) {
     console.error("Impossible de charger les artisans :", error);
   }
