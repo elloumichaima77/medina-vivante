@@ -29,7 +29,7 @@
 /* @import url("components/breadcrumb.css") layer(components); */   /* ← à décommenter par Baya */
 
 /* ---------- Composants : détail et parcours (Eya) ---------- */
-/* @import url("components/artisan.css") layer(components); */   /* ← à décommenter par Eya */
+@import url("components/artisan.css") layer(components);
 /* @import url("components/timeline.css") layer(components); */   /* ← à décommenter par Eya */
 /* @import url("components/accordion.css") layer(components); */   /* ← à décommenter par Eya */
 
