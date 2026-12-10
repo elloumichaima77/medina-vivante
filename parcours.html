@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcours découverte | Médina Vivante</title>
+  <meta name="description" content="Un parcours à pied de trois heures pour découvrir les souks et les artisans de la médina de Tunis.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- 2 polices maximum : Fraunces (titres) et Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Applique le thème mémorisé avant l'affichage (évite un flash) -->
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg>
+        <span>Médina Vivante</span>
+      </a>
+
+      <div class="site-header__actions">
+        <!-- Boutons cachés par défaut : JavaScript les affiche -->
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+          <span class="visually-hidden">Mode sombre</span>
+        </button>
+        <button class="button button--outline menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" hidden>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          Menu
+        </button>
+      </div>
+
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Accueil</a></li>
+          <li><a class="nav__link" href="artisans.html">Artisans</a></li>
+          <li><a class="nav__link" href="parcours.html" aria-current="page">Parcours</a></li>
+          <li><a class="nav__link" href="contact.html">Réserver un atelier</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol class="breadcrumb__list">
+      <li class="breadcrumb__item"><a href="index.html">Accueil</a></li>
+      <li class="breadcrumb__item" aria-current="page">Parcours</li>
+    </ol>
+  </nav>
+        <h1>Parcours découverte</h1>
+        <p class="text-muted">
+          Cinq étapes, trois heures de marche et autant de rencontres. Suivez le guide !
+        </p>
+      </div>
+
+      <div class="split u-align-start u-pb-xl">
+        <ol class="timeline">
+          <li class="timeline__step">
+            <p class="timeline__time"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg> 9 h 00</p>
+            <h2 class="timeline__title">Bab Bhar, la porte de la médina</h2>
+            <p>Point de départ du parcours. Prenez le temps d'observer la place avant d'entrer dans la rue Jamaa Ez-Zitouna.</p>
+          </li>
+          <li class="timeline__step">
+            <p class="timeline__time"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg> 9 h 30</p>
+            <h2 class="timeline__title">Souk El Attarine, le souk des parfumeurs</h2>
+            <p>Les odeurs de fleur d'oranger et de jasmin vous guident jusqu'à la boutique de Nadia.</p>
+            <p><a href="artisan.html?id=nadia-gharbi">Découvrir Nadia Gharbi</a></p>
+          </li>
+          <li class="timeline__step">
+            <p class="timeline__time"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg> 10 h 15</p>
+            <h2 class="timeline__title">La mosquée Zitouna</h2>
+            <p>Cœur historique de la médina. Renseignez-vous sur place sur les horaires et les conditions de visite.</p>
+          </li>
+          <li class="timeline__step">
+            <p class="timeline__time"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg> 11 h 00</p>
+            <h2 class="timeline__title">Souk Ech-Chaouachia</h2>
+            <p>Découvrez la fabrication de la chéchia, du tricot au feutrage, dans l'atelier de Hédi.</p>
+            <p><a href="artisan.html?id=hedi-ben-salah">Découvrir Hédi Ben Salah</a></p>
+          </li>
+          <li class="timeline__step">
+            <p class="timeline__time"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg> 12 h 00</p>
+            <h2 class="timeline__title">Souk En-Nhas, le souk des dinandiers</h2>
+            <p>Fin du parcours au son des marteaux qui cisèlent le cuivre, chez Mourad.</p>
+            <p><a href="artisan.html?id=mourad-jaziri">Découvrir Mourad Jaziri</a></p>
+          </li>
+        </ol>
+
+        <section class="stack" aria-labelledby="faq-titre">
+          <h2 id="faq-titre">Questions fréquentes</h2>
+          <div class="accordion">
+          <details class="accordion__item">
+            <summary class="accordion__summary">Combien de temps dure le parcours ?</summary>
+            <p class="accordion__content">Comptez environ trois heures à pied, pauses comprises. Le parcours est libre : vous pouvez le suivre à votre rythme.</p>
+          </details>
+          <details class="accordion__item">
+            <summary class="accordion__summary">Faut-il réserver ?</summary>
+            <p class="accordion__content">Le parcours est gratuit et sans réservation. Seuls les ateliers d'initiation doivent être réservés à l'avance.</p>
+          </details>
+          <details class="accordion__item">
+            <summary class="accordion__summary">Le parcours est-il accessible ?</summary>
+            <p class="accordion__content">Les ruelles sont pavées et comportent parfois des marches. Contactez-nous pour préparer un itinéraire adapté.</p>
+          </details>
+          </div>
+          <div class="cta">
+            <p>Prêt à passer de l'autre côté de l'établi ?</p>
+            <a class="button" href="contact.html">Réserver un atelier</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <p class="logo"><svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg><span>Médina Vivante</span></p>
+          <p class="site-footer__text">Projet étudiant d'intégration web. Les artisans présentés sont fictifs.</p>
+        </div>
+
+        <nav aria-label="Liens du pied de page">
+          <h2 class="site-footer__title">Plan du site</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="artisans.html">Artisans</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="contact.html">Réserver un atelier</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="site-footer__title">Contact</h2>
+          <address>
+            Médina de Tunis<br>
+            <a href="mailto:contact@medina-vivante.example">contact@medina-vivante.example</a>
+          </address>
+        </div>
+      </div>
+
+      <p class="site-footer__copy">© 2026 Médina Vivante – Tous droits réservés.</p>
+    </div>
+  </footer>
+</body>
+</html>
